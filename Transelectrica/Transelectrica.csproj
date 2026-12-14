@@ -3,7 +3,7 @@
 
 	<PropertyGroup>
 		<ModName>Transelectrica</ModName>
-		<VersionPrefix>0.3.3</VersionPrefix>
+		<VersionPrefix>0.3.4</VersionPrefix>
 		<AssemblyVersion>0.1.0.0</AssemblyVersion>
 
 		<Company>Adrian Fluturel</Company>
