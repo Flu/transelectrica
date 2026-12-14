@@ -1,0 +1,104 @@
+<Project>
+  <PropertyGroup>
+    <AssemblyName Condition="'$(AssemblyName)' == ''">$(ModName)</AssemblyName>
+    <OutputPath Condition="'$(OutputPath)' == ''">bin\$(Configuration)</OutputPath>
+    <Version Condition="'$(Version)' == '' and '$(VersionPrefix)' != ''">$(VersionPrefix)</Version>
+    <FileVersion Condition="'$(FileVersion)' == '' and '$(VersionPrefix)' != ''">$(VersionPrefix).0</FileVersion>
+
+    <_KsaCoreDllDir>$(KSADir)</_KsaCoreDllDir>
+    <_KsaCoreDllDir Condition="'$(UseKsaNuGetPackages)' == 'true' and !Exists('$(KSADir)KsaNuGet.props') and '$(KSADllRepoDir)' != '' and Exists('$(KSADllRepoDir)KSA.dll')">$(KSADllRepoDir)</_KsaCoreDllDir>
+
+    <!-- CHANGED: folder holding the hand-maintained mod content (mod.toml, Meshes, Textures, XML).
+         Defaults to the solution folder, one level above the project folder.
+         Can be overridden from the .csproj or the command line, it must end with a slash. -->
+    <ModContentDir Condition="'$(ModContentDir)' == ''">$([MSBuild]::NormalizeDirectory('$(MSBuildProjectDirectory)', '..'))</ModContentDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <_KsaCoreAssemblies Include="$(_KsaCoreDllDir)KSA.dll" Path="%(FullPath)" />
+    <_KsaCoreAssemblies Include="$(_KsaCoreDllDir)Planet*.dll" Path="%(FullPath)" />
+    <Reference Include="@(_KsaCoreAssemblies->'%(FileName)')" HintPath="%(Path)" Private="False" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(UseKsaNuGetPackages)' != 'true'">
+    <_KsaLocalAssemblies Include="$(KSADir)Brutal*.dll" Path="%(FullPath)" />
+    <_KsaLocalAssemblies Include="$(KSADir)Bepu*.dll" Path="%(FullPath)" />
+    <_KsaLocalAssemblies Include="$(KSADir)Tomlet.dll" Path="%(FullPath)" />
+    <Reference Include="@(_KsaLocalAssemblies->'%(FileName)')" HintPath="%(Path)" Private="False" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(IncludeStarMapApi)' != 'false'">
+    <Reference Include="StarMap.API">
+      <HintPath>$(KSAModsDir)StarMap/StarMap.API.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+
+  <Target Name="SetVersionMetadata" BeforeTargets="GetAssemblyVersion">
+    <Exec Command="git rev-parse --short HEAD" ConsoleToMSBuild="true" IgnoreExitCode="true" IgnoreStandardErrorWarningFormat="true">
+      <Output TaskParameter="ConsoleOutput" PropertyName="GitShortHashRaw" />
+    </Exec>
+
+    <PropertyGroup>
+      <GitShortHash Condition="'$(GitShortHashRaw)' != ''">$([System.String]::Copy('$(GitShortHashRaw)').Trim())</GitShortHash>
+      <GitShortHash Condition="'$(GitShortHash)' == ''">nogit</GitShortHash>
+      <InformationalVersion>v$(VersionPrefix).$(GitShortHash)$(InformationalVersionPostfix)</InformationalVersion>
+      <ProductVersion>$(InformationalVersion)</ProductVersion>
+    </PropertyGroup>
+  </Target>
+
+  <ItemGroup>
+    <CopyDestination Include="$(MSBuildProjectDirectory)/../Release/$(ModName)/" />
+    <CopyDestination Include="$(KSAModsDir)$(ModName)/" Condition="'$(CI)' != 'true' and '$(CopyToLocalMods)' != 'false' and '$(KSAModsDir)' != '' and Exists('$(KSAModsDir)')" />
+  </ItemGroup>
+
+  <Target Name="CopyBuildOutput" AfterTargets="Build" Condition="'$(SkipModPackaging)' != 'true'">
+    <ItemGroup>
+      <_NormalizedCopyDestination Include="@(CopyDestination->'%(FullPath)')" />
+    </ItemGroup>
+    <RemoveDuplicates Inputs="@(_NormalizedCopyDestination)">
+      <Output TaskParameter="Filtered" ItemName="_UniqueCopyDestination" />
+    </RemoveDuplicates>
+    <MSBuild Projects="$(MSBuildProjectFile)" Targets="_CopyToSingleDestination" Properties="SingleCopyDestination=%(_UniqueCopyDestination.Identity)" />
+  </Target>
+
+  <!-- CHANGED: this target no longer generates mod.toml.
+       It wipes the destination folder, copies the compiled output, then copies the mod content.
+       Because the destination is wiped on every build, edit the files in the source folders and
+       never in the installed mod folder. Files deleted from the source disappear from the install too. -->
+  <Target Name="_CopyToSingleDestination" Condition="'$(SkipModPackaging)' != 'true'">
+    <Message Text="Refreshing $(SingleCopyDestination)" Importance="high" />
+
+    <!-- The game ignores a mod folder without mod.toml, so fail loudly instead. -->
+    <Error Condition="!Exists('$(ModContentDir)mod.toml')"
+      Text="mod.toml not found in $(ModContentDir). Put your hand-written mod.toml there, it is copied into the mod folder on every build." />
+
+    <ItemGroup>
+      <FilesToCopy Include="$(OutputPath)**\*" />
+
+      <!-- ============================================================
+           MOD CONTENT: everything the game needs besides the compiled code.
+           To ship a new file or folder, add one more ModContent line here.
+           Each item keeps its path relative to ModContentDir, so
+           Meshes/GPHS-RTG.glb ends up as Meshes/GPHS-RTG.glb in the mod folder.
+           ============================================================ -->
+      <ModContent Include="$(ModContentDir)mod.toml" />
+      <ModContent Include="$(ModContentDir)Meshes/**/*" />
+      <ModContent Include="$(ModContentDir)Textures/**/*" />
+      <ModContent Include="$(ModContentDir)*.xml" />
+
+      <!-- Source files that must not be shipped. Add more Remove lines for other editor formats. -->
+      <ModContent Remove="$(ModContentDir)**/*.blend" />
+      <ModContent Remove="$(ModContentDir)**/*.blend1" />
+    </ItemGroup>
+
+    <RemoveDir Directories="$(SingleCopyDestination)" />
+    <MakeDir Directories="$(SingleCopyDestination)" />
+
+    <!-- STEP 1: compiled output (the dll and its dependencies). -->
+    <Copy SourceFiles="@(FilesToCopy)" DestinationFiles="@(FilesToCopy->'$(SingleCopyDestination)%(RecursiveDir)%(Filename)%(Extension)')" />
+
+    <!-- STEP 2: mod content from the ModContent list above, folder structure preserved. -->
+    <Copy SourceFiles="@(ModContent)" DestinationFiles="@(ModContent->'$(SingleCopyDestination)$([MSBuild]::MakeRelative('$(ModContentDir)', '%(FullPath)'))')" />
+  </Target>
+</Project>
