@@ -83,6 +83,7 @@
            Meshes/GPHS-RTG.glb ends up as Meshes/GPHS-RTG.glb in the mod folder.
            ============================================================ -->
       <ModContent Include="$(ModContentDir)mod.toml" />
+      <ModContent Include="$(ModContentDir)LICENSE" />
       <ModContent Include="$(ModContentDir)Meshes/**/*" />
       <ModContent Include="$(ModContentDir)Textures/**/*" />
       <ModContent Include="$(ModContentDir)*.xml" />
