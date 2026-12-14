@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Assets>
+    <MeshAtlas Id="GPHS-RTG_MeshAtlas" Path="Meshes/GPHS-RTG_MeshAtlas.glb" />
+    <MeshAtlas Id="GPHS-RTG_CollisionAtlas" Path="Meshes/GPHS-RTG_CollisionAtlas.glb" HostOnly="true" />
+
+    <Texture Id="GPHS-RTG_TextureAtlas_Diffuse" Path="Textures/GPHS-RTG_TextureAtlas_Diffuse.png" Category="Vessel" />
+    <Texture Id="GPHS-RTG_TextureAtlas_Normal" Path="Textures/GPHS-RTG_TextureAtlas_Normal.png" Category="Vessel" />
+    <Texture Id="GPHS-RTG_TextureAtlas_PBR" Path="Textures/GPHS-RTG_TextureAtlas_PBR.png" Category="Vessel" />
+
+    <PbrMaterial Id="GPHS-RTG_Material">
+        <Diffuse Ref="GPHS-RTG_TextureAtlas_Diffuse" />
+        <Normal Ref="GPHS-RTG_TextureAtlas_Normal" />
+        <AoRoughMetal Ref="GPHS-RTG_TextureAtlas_PBR" />
+    </PbrMaterial>
+
+    <SubPart Id="GPHS-RTG_Main">
+        <Components>
+            <PartModel Key="GPHS-RTG">
+                <Mesh Ref="GPHS-RTG" />
+                <Material Ref="GPHS-RTG_Material" />
+            </PartModel>
+            <MeshView>
+                <Mesh Ref="GPHS-RTG" />
+            </MeshView>
+        </Components>
+    </SubPart>
+
+    <Part Id="GPHS-RTG">
+        <SubParts>
+            <SubPart Key="GPHS-RTG_Main" Ref="GPHS-RTG_Main">
+                <Transform>
+                    <Position X="0.0" Z="0.0" />
+                </Transform>
+            </SubPart>
+        </SubParts>
+
+        <Connectors>
+            <Connector Key="_connector1">
+                <Transform>
+                    <Position Y="0.54" />
+                    <Rotation Z="1.570796325"/>
+                    <Scale X="0.3" Y="0.3" Z="0.3" />
+                </Transform>
+            </Connector>
+        </Connectors>
+
+        <Components>
+            <Collider Key="Collider1">
+                <Colliders>
+                    <Cylinder Key="CylinderCollider1">
+                        <LocationAsmb X="0" Y="0" Z="0" />
+                        <Collider2Asmb X="0" Y="0" Z="0" />
+                        <LengthY M="1.08" />
+                        <Radius M="0.348" />
+                    </Cylinder>
+                </Colliders>
+            </Collider>
+        </Components>
+    </Part>
+</Assets>

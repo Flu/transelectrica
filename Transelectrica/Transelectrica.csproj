@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<Import Project="..\tooling\msbuild\KsaMod.props" />
+
+	<PropertyGroup>
+		<ModName>Transelectrica</ModName>
+		<VersionPrefix>0.3.3</VersionPrefix>
+		<AssemblyVersion>0.1.0.0</AssemblyVersion>
+
+		<Company>Adrian Fluturel</Company>
+		<Authors>Adrian Fluturel</Authors>
+		<Description>Alternative ways of generating energy for vessels in Kitten Space Agency.</Description>
+		<Copyright>MIT</Copyright>
+		<KSADir>/home/flu/Descărcări/KSA/</KSADir>
+	</PropertyGroup>
+
+	<Import Project="..\tooling\msbuild\KsaMod.targets" />
+</Project>

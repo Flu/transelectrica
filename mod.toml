@@ -1,0 +1,13 @@
+name = "Transelectrica"
+id = "transelectrica"
+version = "v0.3.3"
+author = "Adrian Fluturel"
+description = "Alternative ways of generating energy for vessels in Kitten Space Agency."
+
+assets = [
+       "GPHS-RTGAssets.xml",
+       "GPHS-RTGGameData.xml"
+       ]
+
+[StarMap]
+EntryAssembly = "Transelectrica"
