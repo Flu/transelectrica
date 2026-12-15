@@ -51,7 +51,7 @@
                         <LocationAsmb X="0" Y="0" Z="0" />
                         <Collider2Asmb X="0" Y="0" Z="0" />
                         <LengthY M="1.08" />
-                        <Radius M="0.348" />
+                        <Radius M="0.17" />
                     </Cylinder>
                 </Colliders>
             </Collider>
