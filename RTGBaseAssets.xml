@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Assets>
     <MeshAtlas Id="RTGBase_MeshAtlas" Path="Meshes/RTGBase_MeshAtlas.glb" />
+    <MeshAtlas Id="RTGBase_CollisionAtlas" Path="Meshes/RTGBase_CollisionAtlas.glb" HostOnly="true" />
 
     <Texture Id="RTGBase_TextureAtlas_Diffuse" Path="Textures/RTGBase_TextureAtlas_Diffuse.png" Category="Vessel" />
     <Texture Id="RTGBase_TextureAtlas_Normal" Path="Textures/RTGBase_TextureAtlas_Normal.png" Category="Vessel" />
