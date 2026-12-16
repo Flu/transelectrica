@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<Assets>
+    <Part Id="RTGBase" Modify="Patch" DisplayName="Single RTG Brace">
+        <EditorTags Modify="Extend">
+            <EditorTag Ref="Structural" />
+        </EditorTags>
+
+        <Diameters Modify="Extend">
+            <Diameter M="0.5"/>
+        </Diameters>
+
+        <InertMasses Modify="Extend">
+            <CustomMass>
+                <LocationAsmb X="0" />
+                <Mass Kg="10.2" />
+            </CustomMass>
+        </InertMasses>
+    </Part>
+</Assets>

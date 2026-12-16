@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Assets>
+    <MeshAtlas Id="RTGBase_MeshAtlas" Path="Meshes/RTGBase_MeshAtlas.glb" />
+
+    <Texture Id="RTGBase_TextureAtlas_Diffuse" Path="Textures/RTGBase_TextureAtlas_Diffuse.png" Category="Vessel" />
+    <Texture Id="RTGBase_TextureAtlas_Normal" Path="Textures/RTGBase_TextureAtlas_Normal.png" Category="Vessel" />
+    <Texture Id="RTGBase_TextureAtlas_PBR" Path="Textures/RTGBase_TextureAtlas_PBR.png" Category="Vessel" />
+
+    <PbrMaterial Id="RTGBase_Material">
+        <Diffuse Ref="RTGBase_TextureAtlas_Diffuse" />
+        <Normal Ref="RTGBase_TextureAtlas_Normal" />
+        <AoRoughMetal Ref="RTGBase_TextureAtlas_PBR" />
+    </PbrMaterial>
+
+    <SubPart Id="RTGBase_Main">
+        <Components>
+            <PartModel Key="RTGBase">
+                <Mesh Ref="RTGBase" />
+                <Material Ref="RTGBase_Material" />
+            </PartModel>
+            <MeshView>
+                <Mesh Ref="RTGBase" />
+            </MeshView>
+        </Components>
+    </SubPart>
+
+    <Part Id="RTGBase">
+        <SubParts>
+            <SubPart Key="RTGBase_Main" Ref="RTGBase_Main">
+                <Transform>
+                    <Position X="0.0" Y="0.0" Z="0.0" />
+                </Transform>
+            </SubPart>
+        </SubParts>
+
+        <Connectors>
+            <Connector Key="_connectorCraft">
+                <Transform>
+                    <Position Y="-0.1" />
+                    <Rotation Z="-1.570796325"/>
+                    <Scale X="0.5" Y="0.5" Z="0.5" />
+                </Transform>
+            </Connector>
+            <Connector Key="_connectorRtg">
+                <Transform>
+                    <Position X="0.0" Y="0.0" Z="-0.022864"/>
+                    <Rotation Z="1.570796325" Y="0.4363323129985824"/>
+                    <Scale X="0.3" Y="0.3" Z="0.3" />
+                </Transform>
+            </Connector>
+        </Connectors>
+
+        <Components>
+            <Collider Key="Collider1">
+                <Colliders>
+                    <Box Key="BoxCollider1">
+                        <LocationAsmb X="0" Y="0" Z="0"/>
+                        <Collider2Asmb X="0" Y="0" Z="0"/>
+                        <LengthX M="0.45"/>
+                        <LengthY M="0.182"/>
+                        <LengthZ M="0.356"/>
+                    </Box>
+                </Colliders>
+            </Collider>
+        </Components>
+    </Part>
+</Assets>

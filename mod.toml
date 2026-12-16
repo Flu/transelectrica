@@ -6,7 +6,9 @@ description = "Alternative ways of generating energy for vessels in Kitten Space
 
 assets = [
        "GPHS-RTGAssets.xml",
-       "GPHS-RTGGameData.xml"
+       "GPHS-RTGGameData.xml",
+       "RTGBaseAssets.xml",
+       "RTGBaseGameData.xml"
        ]
 
 [StarMap]
